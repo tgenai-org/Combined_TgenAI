@@ -4,6 +4,8 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
+      <div data-admin>
     <div className="min-h-screen bg-dark text-white">{children}</div>
-  );
+  </div>
+    );
 }

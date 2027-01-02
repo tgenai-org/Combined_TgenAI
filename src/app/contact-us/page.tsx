@@ -69,7 +69,7 @@ export default function ContactPage() {
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-tight">
             Contact Us
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-6 sm:mb-10 font-light">
+          <p className="text-base sm:text-lg md:text-xl text-[var(--color-fg-muted)] max-w-3xl mx-auto mb-6 sm:mb-10 font-light">
             Reach out with questions about registration, speaking, sponsorship,
             or paper submissions.
           </p>
@@ -106,7 +106,7 @@ export default function ContactPage() {
               <h2 className="font-display text-2xl sm:text-4xl font-bold mb-3 sm:mb-4">
                 How Can We Help?
               </h2>
-              <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
+              <p className="text-[var(--color-fg-muted)] leading-relaxed text-sm sm:text-base">
                 For questions about speakers, submissions, sponsorship, or
                 attendance, get in touch and our team will respond within 1-2
                 business days.

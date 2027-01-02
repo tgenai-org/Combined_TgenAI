@@ -22,7 +22,7 @@ export default function Speakers({
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             Keynote Speakers
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
+          <p className="text-[var(--color-fg-muted)] max-w-2xl mx-auto text-sm sm:text-base">
             Visionaries leading the intersection of artificial intelligence,
             neuroengineering, and semiconductor metrology.
           </p>
@@ -30,7 +30,7 @@ export default function Speakers({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto">
           {speakers.map((s) => (
             <div key={s.name} className="glass p-1 rounded-3xl group">
-              <div className="bg-dark/50 rounded-[22px] overflow-hidden flex flex-col h-full">
+              <div className="bg-[var(--color-bg)]/50 rounded-[22px] overflow-hidden flex flex-col h-full">
                 <div className="relative h-56 sm:h-64 overflow-hidden">
                   <Image
                     src={s.image}
@@ -41,7 +41,7 @@ export default function Speakers({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent opacity-85" />
                   <div className="absolute bottom-0 left-0 w-full p-4">
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-0.5">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--color-fg)] mb-0.5">
                       {s.name}
                     </h3>
                     <p className="text-primary-300 font-medium text-[11px] sm:text-xs">
@@ -50,7 +50,7 @@ export default function Speakers({
                   </div>
                 </div>
                 <div className="p-4 sm:p-5 flex-grow">
-                  <p className="text-gray-300 text-xs leading-relaxed">{s.bio}</p>
+                  <p className="text-[var(--color-fg-muted)] text-xs leading-relaxed">{s.bio}</p>
                 </div>
               </div>
             </div>

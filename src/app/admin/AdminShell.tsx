@@ -100,7 +100,7 @@ export function AdminShell({
 
   return (
     <ToastProvider>
-    <div className="min-h-screen flex bg-dark text-white">
+    <div data-admin className="min-h-screen flex bg-dark text-white">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div

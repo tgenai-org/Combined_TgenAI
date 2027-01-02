@@ -2,9 +2,9 @@ import Image from "next/image";
 
 export default function Partners() {
   return (
-    <div className="border-y border-white/10 bg-white/5 backdrop-blur-sm py-8 sm:py-10 relative z-10">
+    <div className="border-y border-[var(--color-border)] bg-white/5 backdrop-blur-sm py-8 sm:py-10 relative z-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 text-center">
-        <p className="text-[10px] sm:text-xs md:text-sm text-gray-400 uppercase tracking-widest mb-6 sm:mb-8 font-semibold">
+        <p className="text-[10px] sm:text-xs md:text-sm text-[var(--color-fg-muted)] uppercase tracking-widest mb-6 sm:mb-8 font-semibold">
           In Collaboration With
         </p>
         <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-12 opacity-90">

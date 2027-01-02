@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 
 function FooterSkeleton() {
-  return <footer className="bg-dark border-t border-white/10 py-14" />;
+  return <footer className="bg-[var(--color-bg)] border-t border-[var(--color-border)] py-14" />;
 }
 
 export default function SiteFooter() {

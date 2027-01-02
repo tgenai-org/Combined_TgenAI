@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import BackgroundGlow from "@/components/BackgroundGlow";
@@ -7,6 +8,8 @@ import CommitteeClient from "@/components/CommitteeClient";
 import { getCommitteeGroups } from "@/lib/queries/committee";
 import { getConferences } from "@/lib/queries/conferences";
 import { getSelectedYear } from "@/lib/year";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Committee — TGen AI 2027",
@@ -19,22 +22,7 @@ async function NavbarData() {
     getConferences(),
     getSelectedYear(),
   ]);
-  return (
-    <Navbar
-      years={conferences.map((c) => c.year)}
-      currentYear={year}
-    />
-  );
-}
-
-async function YearBadge() {
-  const year = await getSelectedYear();
-  return (
-    <div className="inline-flex flex-wrap justify-center items-center gap-2 glass px-4 py-2 rounded-full mb-6 sm:mb-8 text-xs sm:text-sm font-medium text-primary-200 border border-primary-500/30">
-      <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-      <span>TGen AI {year} Organizing Boards</span>
-    </div>
-  );
+  return <Navbar years={conferences.map((c) => c.year)} currentYear={year} />;
 }
 
 async function CommitteeData() {
@@ -64,13 +52,13 @@ function CommitteeSkeleton() {
   );
 }
 
-function YearBadgeSkeleton() {
-  return (
-    <div className="inline-block h-8 w-56 glass rounded-full animate-pulse mb-6 sm:mb-8" />
-  );
-}
+export default async function CommitteePage() {
+  await connection();
+  const year = await getSelectedYear();
+  const groups = await getCommitteeGroups(year);
+  const totalGroups = groups.length;
+  const totalMembers = groups.reduce((s, g) => s + (g.members?.length ?? 0), 0);
 
-export default function CommitteePage() {
   return (
     <>
       <BackgroundGlow />
@@ -78,31 +66,40 @@ export default function CommitteePage() {
         <NavbarData />
       </Suspense>
 
-      <header className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center justify-center pt-24 sm:pt-28 pb-10">
-        <div className="absolute inset-0 z-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/hero_bg.png"
-            alt="Background"
-            className="w-full h-full object-cover opacity-20 mix-blend-screen"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-dark/60 via-dark/80 to-dark" />
-        </div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 relative z-10 text-center animate-fade-in-up">
-          <Suspense fallback={<YearBadgeSkeleton />}>
-            <YearBadge />
-          </Suspense>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-tight">
-            Our <span className="text-gradient">Committee</span>
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-6 sm:mb-10 font-light">
-            Meet the global network of researchers, chairs, and technical experts
-            leading our program and steering the future of Generative AI in
-            healthcare.
-          </p>
-        </div>
-      </header>
+      {/* HERO SECTION */}
+      <section className="relative pt-24 sm:pt-28 pb-10 bg-[#f4f8fd]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="rounded-3xl border border-blue-200 bg-[#f1f5f9] shadow-sm p-6 sm:p-10 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wide bg-blue-50 border border-blue-200 text-blue-800 shadow-sm mb-5">
+              <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+              TGen AI {year} Organizing Boards
+            </div>
 
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-tight text-slate-900">
+              Our <span className="text-gradient">Committee</span>
+            </h1>
+
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-6 sm:mb-8 font-light">
+              Meet the global network of researchers, chairs, and technical
+              experts leading our program and steering the future of Generative
+              AI in healthcare.
+            </p>
+
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-white border border-blue-200 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-blue-800">
+                <span className="text-slate-500 font-normal">Committees</span>
+                <strong className="font-display text-sm">{totalGroups}</strong>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-blue-800">
+                <span className="text-slate-500 font-normal">Members</span>
+                <strong className="font-display text-sm">{totalMembers}</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* COMMITTEE GRID */}
       <Suspense fallback={<CommitteeSkeleton />}>
         <CommitteeData />
       </Suspense>

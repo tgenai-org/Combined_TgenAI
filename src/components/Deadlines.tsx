@@ -45,13 +45,13 @@ export default function Deadlines({
                   </span>
 
                   {hasPrevious && (
-                    <span className="text-gray-500 text-xs sm:text-sm line-through decoration-red-400/80 decoration-2 mt-1">
+                    <span className="text-[var(--color-fg-muted)] text-xs sm:text-sm line-through decoration-red-400/80 decoration-2 mt-1">
                       {formatDeadline(d.previous_deadline_date!)}
                     </span>
                   )}
                 </div>
 
-                <span className="text-gray-300 text-sm sm:text-base">
+                <span className="text-[var(--color-fg-muted)] text-sm sm:text-base">
                   {d.label}
                 </span>
               </div>

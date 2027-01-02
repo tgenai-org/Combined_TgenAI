@@ -183,7 +183,7 @@ export default function Home() {
         <HeroData />
       </Suspense>
       <Partners />
-      <main className="relative z-10">
+      <main className="relative z-10" data-public>
         <Suspense fallback={<AboutSkeleton />}>
           <AboutData />
         </Suspense>

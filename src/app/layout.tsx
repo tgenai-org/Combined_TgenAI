@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
@@ -18,8 +19,8 @@ suppressHydrationWarning       lang="en"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${outfit.variable} scroll-smooth`}
     >
-      <body className="antialiased selection:bg-primary-500 selection:text-white relative font-sans">
-        {children}
+      <body suppressHydrationWarning className="antialiased selection:bg-primary-500 selection:text-white relative font-sans bg-[var(--color-bg)] text-[var(--color-fg)]">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

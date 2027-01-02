@@ -30,7 +30,7 @@ export default function About({
             {section.heading}{" "}
             <span className="text-primary-400">{section.heading_highlight}</span>
           </h2>
-          <p className="text-base sm:text-lg text-gray-300 leading-relaxed mb-6 sm:mb-8">
+          <p className="text-base sm:text-lg text-[var(--color-fg-muted)] leading-relaxed mb-6 sm:mb-8">
             {section.intro}
           </p>
         </div>
@@ -40,10 +40,10 @@ export default function About({
             <span className="inline-block px-3 sm:px-4 py-1.5 rounded-full bg-primary-500/15 border border-primary-500/30 text-primary-300 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4">
               {section.badge}
             </span>
-            <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-white">
+            <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-fg)]">
               {section.subheading}
             </h3>
-            <p className="text-gray-400 mt-3 sm:mt-4 max-w-3xl mx-auto text-sm sm:text-base">
+            <p className="text-[var(--color-fg-muted)] mt-3 sm:mt-4 max-w-3xl mx-auto text-sm sm:text-base">
               {section.description}
             </p>
           </div>
@@ -69,10 +69,10 @@ export default function About({
                     />
                   </svg>
                 </div>
-                <h4 className="font-display text-base sm:text-lg font-bold text-white mb-2">
+                <h4 className="font-display text-base sm:text-lg font-bold text-[var(--color-fg)] mb-2">
                   {f.title}
                 </h4>
-                <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                <p className="text-[var(--color-fg-muted)] text-xs sm:text-sm leading-relaxed">
                   {f.description}
                 </p>
               </div>
