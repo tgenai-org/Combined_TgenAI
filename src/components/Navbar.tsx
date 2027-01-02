@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import AnimatedLogo from "./AnimatedLogo";
 import { setYearAction } from "@/app/actions/year";
-
-const PAPER_SUBMISSION_URL = "https://cmt3.research.microsoft.com/TGenAI2027";
+import { PAPER_SUBMISSION_URL } from "@/lib/links";
 
 const navLinks = [
   { href: "/#about", label: "About" },

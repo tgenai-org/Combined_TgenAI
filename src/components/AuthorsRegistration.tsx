@@ -1,3 +1,5 @@
+import { PAPER_SUBMISSION_URL } from "@/lib/links";
+
 export interface SubmissionGuidelineProp {
   num: string;
   label: string;
@@ -101,7 +103,15 @@ export default function AuthorsRegistration({
                 <div className="rounded-lg p-3 bg-primary-950/40 border border-primary-500/25 flex items-center space-x-2.5">
                   <span className="w-2 h-2 rounded-full bg-secondary animate-pulse shrink-0" />
                   <span className="text-xs sm:text-sm font-medium text-primary-200">
-                    Paper submission link will be made available soon.
+                    Submit your paper via{" "}
+                    <a
+                      href={PAPER_SUBMISSION_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-secondary hover:underline font-semibold"
+                    >
+                      Microsoft CMT
+                    </a>.
                   </span>
                 </div>
               </div>
