@@ -17,6 +17,7 @@ import { getTracks } from "@/lib/queries/tracks";
 import { getSubmissionGuidelines, getRegistrationFees } from "@/lib/queries/authors";
 import { getVenue, getAccommodations, getSupportingInstitutions } from "@/lib/queries/venue";
 import { getSelectedYear } from "@/lib/year";
+import { formatDateRange } from "@/lib/formatDate";
 
 async function NavbarData() {
   const [conferences, year] = await Promise.all([
@@ -31,13 +32,17 @@ async function NavbarData() {
 async function HeroData() {
   const year = await getSelectedYear();
   const conference = await getConferenceByYear(year);
+  const dates =
+    conference?.start_date && conference?.end_date
+      ? formatDateRange(conference.start_date, conference.end_date)
+      : undefined;
   return (
     <Hero
-      startDate={conference?.start_date ?? null}
-      endDate={conference?.end_date ?? null}
-      location={conference?.location ?? null}
-      theme={conference?.theme ?? null}
       year={year}
+      dates={dates}
+      startDate={conference?.start_date ?? undefined}
+      location={conference?.location ?? undefined}
+      theme={conference?.theme ?? undefined}
     />
   );
 }

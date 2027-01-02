@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 interface HeroProps {
-  title?: string;
+  year: number;
   theme?: string;
   dates?: string;
   location?: string;
@@ -35,11 +35,11 @@ function useCountdown(targetDate?: string) {
 }
 
 export default function Hero({
-  title = "International Conference on Trends in Generative AI 2027",
+  year,
   theme = "Generative AI for Healthcare",
-  dates = "April 08-10, 2027",
+  dates,
   location = "Virtual & In-Person",
-  startDate = "2027-04-09",
+  startDate,
 }: HeroProps) {
   const t = useCountdown(startDate);
 
@@ -66,8 +66,12 @@ export default function Hero({
         {/* Date pill */}
         <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-blue-300 dark:border-blue-700/50 bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-950/40 dark:to-cyan-950/40 shadow-[0_4px_20px_rgba(37,99,235,0.18)] mb-6">
           <span className="w-2 h-2 rounded-full bg-blue-500 dark:bg-cyan-400 animate-pulse shrink-0" />
-          <span className="text-xs sm:text-sm font-bold text-blue-900 dark:text-white">{dates}</span>
-          <span className="text-blue-400 dark:text-blue-500 font-bold">•</span>
+          {dates && (
+            <>
+              <span className="text-xs sm:text-sm font-bold text-blue-900 dark:text-white">{dates}</span>
+              <span className="text-blue-400 dark:text-blue-500 font-bold">•</span>
+            </>
+          )}
           <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">{location}</span>
         </div>
 
@@ -75,7 +79,7 @@ export default function Hero({
         <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] max-w-5xl mx-auto mb-4">
           International Conference on
           <br />
-          <span className="text-gradient">Trends in Generative AI 2027</span>
+          <span className="text-gradient">Trends in Generative AI {year}</span>
         </h1>
 
         {/* Theme + tagline */}
@@ -102,33 +106,35 @@ export default function Hero({
           </a>
         </div>
 
-        {/* Countdown */}
-        <div>
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-bold text-slate-500 dark:text-slate-400 mb-3">
-            Conference Begins In
-          </p>
-          <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-2xl mx-auto">
-            {[
-              { label: "Days", value: t.days },
-              { label: "Hours", value: t.hours },
-              { label: "Minutes", value: t.minutes },
-              { label: "Seconds", value: t.seconds },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl p-3 sm:p-5 border border-blue-200 dark:border-white/10 bg-white dark:bg-slate-900/70 shadow-[0_4px_20px_rgba(37,99,235,0.10)] relative overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-400" />
-                <div className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-gradient tabular-nums leading-none mb-2">
-                  {String(item.value).padStart(2, "0")}
+        {/* Countdown only if a real startDate exists */}
+        {startDate && (
+          <div>
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-bold text-slate-500 dark:text-slate-400 mb-3">
+              Conference Begins In
+            </p>
+            <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-2xl mx-auto">
+              {[
+                { label: "Days", value: t.days },
+                { label: "Hours", value: t.hours },
+                { label: "Minutes", value: t.minutes },
+                { label: "Seconds", value: t.seconds },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl p-3 sm:p-5 border border-blue-200 dark:border-white/10 bg-white dark:bg-slate-900/70 shadow-[0_4px_20px_rgba(37,99,235,0.10)] relative overflow-hidden"
+                >
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-400" />
+                  <div className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-gradient tabular-nums leading-none mb-2">
+                    {String(item.value).padStart(2, "0")}
+                  </div>
+                  <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 dark:text-slate-400">
+                    {item.label}
+                  </div>
                 </div>
-                <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 dark:text-slate-400">
-                  {item.label}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
