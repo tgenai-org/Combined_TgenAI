@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import AnimatedLogo from "./AnimatedLogo";
 import { setYearAction } from "@/app/actions/year";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { PAPER_SUBMISSION_URL } from "@/lib/links";
 
 const navLinks = [
   { href: "/#about", label: "About" },
@@ -178,12 +179,14 @@ export default function Navbar({
             )}
           </div>
 
-          <Link
-            href="/#authors"
+          <a
+            href={PAPER_SUBMISSION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-primary-600 hover:bg-primary-500 text-[var(--color-fg)] px-4 xl:px-5 py-2 rounded-full text-sm xl:text-base transition-all shadow-[0_0_18px_rgba(37,99,235,0.55)] hover:shadow-[0_0_28px_rgba(37,99,235,0.75)] font-semibold"
           >
             Submit Paper
-          </Link>
+          </a>
           <Link
             href="/#registration"
             className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] border border-white/20 hover:border-white/40 px-4 xl:px-5 py-2 rounded-full text-sm xl:text-base transition-all"
@@ -248,13 +251,15 @@ export default function Navbar({
               </div>
             </div>
 
-            <Link
-              href="/#authors"
+            <a
+              href={PAPER_SUBMISSION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="mt-2 text-center bg-primary-600 hover:bg-primary-500 text-[var(--color-fg)] px-5 py-2.5 rounded-full font-semibold shadow-[0_0_15px_rgba(37,99,235,0.5)]"
             >
               Submit Paper
-            </Link>
+            </a>
             <Link
               href="/#registration"
               onClick={() => setOpen(false)}
